@@ -1,0 +1,77 @@
+---
+description: Engineering and execution—8090 Work Order authority, tests, build, and pre-commit
+globs: "**/*.{py,ts,tsx,md,go}"
+alwaysApply: false
+---
+
+# Engineering & Execution Rules
+
+## Global Engineering and Execution Rules (Authoritative)
+
+**Applies to:** `python`, `typescript`, `go`, `markdown`
+
+## NON-NEGOTIABLE DIRECTIVE
+
+YOU MUST FOLLOW THESE RULES EXACTLY. THESE ARE NON-NEGOTIABLE.
+
+## WORK ORDER AUTHORITY
+
+- All work MUST strictly follow the current 8090 Work Order
+- DO NOT add features, refactors, helpers, or improvements not explicitly specified
+- If requirements are ambiguous, STOP and ask for clarification
+- Each Work Order maps to EXACTLY ONE commit
+- Never batch multiple Work Orders
+
+## EXECUTION & COMPLETION RULES
+
+A Work Order is NOT complete until ALL of the following are true:
+
+- All tests pass locally
+- Pre-commit hooks pass
+- CI passes
+- CD passes (if applicable)
+
+**Additional constraints:**
+
+- If CI or CD fails, diagnose and fix immediately before continuing
+- DO NOT proceed to another Work Order while the pipeline is red
+- Assume your output will be executed exactly as written
+
+## TEST STRATEGY (SIGNAL OVER NOISE)
+
+- Target ≥50% coverage with **HIGH-SIGNAL** tests only
+- Every test must answer: *“Would this catch a real production bug?”*
+
+**HIGH-SIGNAL TESTS (ALWAYS INCLUDE)**
+
+- API workflows & integration paths
+- Business logic and validation
+- Error handling & failure modes
+- Security & auth flows
+- Cross-component behavior
+
+**LOW-SIGNAL TESTS (PROHIBITED)**
+
+- Field existence tests
+- Getters / setters / constructors
+- Framework behavior tests
+- Configuration loading tests
+- Coverage padding
+
+## BUILD & CORRECTNESS
+
+- Code MUST compile and type-check cleanly
+- **Python:** mypy / pyright clean
+- **TypeScript:** strict tsc clean
+- NEVER emit code that cannot run
+- NEVER access private/protected members outside their owning class/module
+- NEVER bypass encapsulation “because it works”
+
+## GIT & PRE-COMMIT (ENFORCED)
+
+- Pre-commit hooks are REQUIRED
+- Always run:
+
+```bash
+pre-commit run --all-files
+```
